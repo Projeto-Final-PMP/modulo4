@@ -1,0 +1,18 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: mod04-produtor
+  kafka:
+    bootstrap-servers: localhost:9091, localhost:9092, localhost:9093
+    replicas: 2
+    partitions: 5
+    admin:
+      auto-create-topics: false
+    topic:
+      notificacao-topic: "notificacao-topic"
+    producer:
+      max-block-ms: 5000
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
