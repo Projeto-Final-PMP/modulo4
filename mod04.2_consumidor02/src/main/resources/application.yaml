@@ -1,0 +1,20 @@
+server:
+  port: 8082
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: mod04-consumidor02
+  kafka:
+    bootstrap-servers: kafka1:29091, kafka2:29092, kafka3:29093
+    listener:
+      concurrency: 10
+    topic:
+      notificacao-topic: notificacao-topic
+    consumer:
+      group-id: kafka-consumer-2
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+
